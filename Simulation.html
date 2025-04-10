@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html id="htmlRoot" lang="en">
+<head>
+  <script>
+    // Force light mode on page load
+    document.documentElement.classList.remove("dark");
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment Problem Virtual Lab</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <!-- Sidebar -->
+<aside class="w-64 bg-gradient-to-b from-indigo-600 to-purple-600 p-4 shadow-lg flex flex-col">
+  <h2 class="text-2xl font-bold mb-6 text-white">Virtual Lab</h2>
+  <nav class="space-y-4">
+    <a href="index.html" class="flex items-center gap-2 text-white hover:text-indigo-200 font-semibold">
+      <i data-lucide="info"></i> <!-- Information Icon -->
+      <span>Introduction</span>
+    </a>
+    <a href="Algo.html" class="flex items-center gap-2 text-white hover:text-indigo-200">
+      <i data-lucide="code-2"></i> <!-- Code Icon -->
+      <span>Algorithm</span>
+    </a>
+    <a href="Simulation.html" class="flex items-center gap-2 text-white hover:text-indigo-200">
+      <i data-lucide="cpu"></i> <!-- CPU/Chip Icon -->
+      <span>Simulation</span>
+    </a>
+  </nav>
+  <div class="mt-auto pt-4 border-t border-gray-200 dark:border-gray-700"></div>
+</aside>
+
+
+  <!-- Main Content -->
+  <main class="flex-1 p-8 relative overflow-auto bg-gray-100 text-gray-900">
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-4xl font-bold mb-6 text-gray-900">🎯 Assignment Problem Simulation</h1>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div>
+          <label for="matrixSize" class="block font-medium mb-2 text-gray-700">Select Matrix Size:</label>
+          <select id="matrixSize" onchange="generateMatrix()" class="p-3 border rounded w-full bg-white border-gray-300 text-gray-700 focus:ring-indigo-500">
+            <option value="2">2 x 2</option>
+            <option value="3">3 x 3</option>
+            <option value="4" selected>4 x 4</option>
+            <option value="5">5 x 5</option>
+            <option value="6">6 x 6</option>
+            <option value="7">7 x 7</option>
+            <option value="8">8 x 8</option>
+            <option value="9">9 x 9</option>
+            <option value="10">10 x 10</option>
+          </select>
+        </div>
+        <div>
+          <label for="algorithmChoice" class="block font-medium mb-2 text-gray-700">Choose Algorithm:</label>
+          <select id="algorithmChoice" class="p-3 border rounded w-full bg-white border-gray-300 text-gray-700 focus:ring-indigo-500">
+            <option value="exhaustive">Exhaustive Search</option>
+            <option value="bnb">Branch and Bound</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="matrixContainer" class="space-y-2 mb-8"></div>
+
+      <button onclick="startSimulation()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg shadow transition-colors">
+        ▶️ Start Simulation
+      </button>
+
+      <div id="visualCanvas" class="relative h-64 mt-10 mb-10 bg-white border rounded-lg shadow overflow-hidden"></div>
+
+      <div id="simulationOutput" class="space-y-4"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+    generateMatrix(); // initialize on load
+  </script>
+
+</body>
+</html>

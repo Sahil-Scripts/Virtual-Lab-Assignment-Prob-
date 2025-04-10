@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Algorithm | Assignment Virtual Lab</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../Sidebar/style.css" />
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-white">
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <div class="w-64 bg-gradient-to-b from-indigo-600 to-purple-600 p-4 shadow-lg flex flex-col">
+      <h2 class="text-2xl font-bold mb-6 text-white">Virtual Lab</h2>
+      <nav class="space-y-4">
+        <a href="index.html" class="flex items-center gap-2 text-white hover:text-indigo-200">
+          <i data-lucide="info"></i>
+          <span>Introduction</span>
+        </a>
+        <a href="Algo.html" class="flex items-center gap-2 text-white hover:text-indigo-200 font-semibold">
+          <i data-lucide="code"></i>
+          <span>Algorithm</span>
+        </a>
+        <a href="Simulation.html" class="flex items-center gap-2 text-white hover:text-indigo-200">
+          <i data-lucide="cpu"></i>
+          <span>Simulation</span>
+        </a>
+      </nav>
+      <div class="mt-auto pt-4 border-t border-gray-200 dark:border-gray-700"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-10 overflow-y-auto bg-white dark:bg-gray-900">
+      <h1 class="text-4xl font-bold mb-6 text-gray-900 dark:text-white">Assignment Problem Algorithms</h1>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Exhaustive Search -->
+        <div class="bg-white dark:bg-gray-800 shadow-xl rounded-2xl p-6">
+          <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Exhaustive Search</h2>
+          <p class="mb-4 text-lg text-gray-700 dark:text-gray-300">
+            This brute-force method tries every possible assignment and chooses the one with the least cost.
+          </p>
+          <div class="bg-black text-green-400 p-4 rounded-lg font-mono text-sm leading-6 transition-all duration-300 shadow-inner">
+            <pre>
+<code>
+function solve(costMatrix):
+  bestCost = ∞  <!-- Initialize bestCost to infinity. This will track the lowest cost found. -->
+  for each permutation of assignments:  <!-- Loop through all possible permutations of assignments. -->
+    totalCost = sum of assigned costs  <!-- Calculate the cost of the current permutation by summing up assigned costs. -->
+    if totalCost &lt; bestCost:  <!-- If the current total cost is lower than the best cost, update bestCost. -->
+      bestCost = totalCost
+  return bestCost  <!-- After checking all permutations, return the lowest cost found. -->
+</code>
+            </pre>
+          </div>
+          <p class="mt-4 text-lg text-gray-700 dark:text-gray-300">
+            <strong>Explanation:</strong>
+            <ul class="list-disc pl-6">
+              <li><strong>bestCost = ∞</strong>: This initializes the best cost to infinity, meaning we haven't found any cost yet.</li>
+              <li><strong>for each permutation of assignments:</strong> This loop checks every possible way to assign tasks to workers.</li>
+              <li><strong>totalCost = sum of assigned costs</strong>: It calculates the total cost for the current assignment.</li>
+              <li><strong>if totalCost &lt; bestCost:</strong> If the total cost of the current assignment is lower than the best cost, it updates the best cost.</li>
+              <li><strong>return bestCost:</strong> Once all permutations are evaluated, it returns the lowest cost found.</li>
+            </ul>
+          </p>
+        </div>
+
+        <!-- Branch and Bound -->
+        <div class="bg-white dark:bg-gray-800 shadow-xl rounded-2xl p-6">
+          <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Branch and Bound</h2>
+          <p class="mb-4 text-lg text-gray-700 dark:text-gray-300">
+            This method eliminates unpromising assignments early using lower bounds to avoid unnecessary work.
+          </p>
+          <div class="bg-black text-green-400 p-4 rounded-lg font-mono text-sm leading-6 transition-all duration-300 shadow-inner">
+            <pre>
+<code>
+function branchAndBound(costMatrix):
+  minCost = ∞  <!-- Initialize minCost to infinity, this will track the lowest cost found so far. -->
+  start with empty assignment tree  <!-- Start with an empty tree to explore possible assignments. -->
+  use priority queue sorted by lowerBound  <!-- Use a priority queue to keep track of nodes with the smallest lower bound. -->
+  while queue is not empty:  <!-- Continue while there are nodes left to explore. -->
+    node = dequeue with least lowerBound  <!-- Dequeue the node with the least lower bound. -->
+    if lowerBound &gt; minCost: continue  <!-- If the lower bound of the current node is greater than minCost, discard this node. -->
+    if assignment complete:  <!-- If the assignment is complete, check if it's a better solution. -->
+      update minCost if better  <!-- If the current assignment has a lower cost than minCost, update it. -->
+    else:  <!-- Otherwise, expand the current node to explore more assignments. -->
+      expand node with new assignments  <!-- Add new nodes (assignments) to the queue to explore. -->
+</code>
+            </pre>
+          </div>
+          <p class="mt-4 text-lg text-gray-700 dark:text-gray-300">
+            <strong>Explanation:</strong>
+            <ul class="list-disc pl-6">
+              <li><strong>minCost = ∞</strong>: Initializes the minimum cost to infinity. This will store the lowest cost found during the search.</li>
+              <li><strong>start with empty assignment tree</strong>: Begins the search with an empty tree structure that will store possible assignments.</li>
+              <li><strong>use priority queue sorted by lowerBound</strong>: A priority queue is used to always explore the most promising assignment paths first, based on their lower bounds.</li>
+              <li><strong>while queue is not empty:</strong> The algorithm continues to process nodes in the priority queue as long as there are nodes left to explore.</li>
+              <li><strong>if lowerBound &gt; minCost:</strong> If the lower bound of the current node exceeds the current minimum cost, the node is discarded because it cannot provide a better solution.</li>
+              <li><strong>if assignment complete:</strong> If a valid assignment is found, it checks whether it's a better solution than the current best (minCost).</li>
+              <li><strong>expand node with new assignments:</strong> If the assignment is incomplete, the algorithm branches out to explore additional assignments.</li>
+            </ul>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../Sidebar/script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
